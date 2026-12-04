@@ -1,10 +1,10 @@
-## Interface: 120105, 16001
+## Interface: 120107, 16001
 ## AllowLoadGameType: standard, camelot
 ## Title: UtilityViewerLog
 ## Notes: Modular utilities: raid group, durability, healer mana bars, quest automation
 ## Notes-frFR: Utilitaires modulaires : groupe de raid, durabilité, mana des soigneurs, automatisation des quêtes
 ## Author: Soloup_ever
-## Version: 0.2
+## Version: 0.3
 ## SavedVariables: UtilityViewerLogDB
 ## IconTexture: Interface\AddOns\UtilityViewerLog\Media\UVL_Logo
 
