@@ -49,6 +49,8 @@ L["HEAL_SET_CLASSCOLOR"] = "Couleurs de classe"
 L["HEAL_SET_SHOWNAME"]  = "Afficher le nom"
 L["HEAL_SET_SHOWPCT"]   = "Afficher le pourcentage"
 L["HEAL_SET_RAIDONLY"]  = "Uniquement en raid"
+L["HEAL_SET_PARTYONLY"] = "Uniquement en groupe de donjon"
+L["HEAL_SET_TANKONLY"]  = "Uniquement en tant que tank"
 L["HEAL_SAMPLE_NAME"]   = "Soigneur %d"
 
 -- Module : quêtes

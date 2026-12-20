@@ -19,6 +19,8 @@ local Mana = {
         showName       = true,
         showPercent    = true,
         onlyInsideRaid = false,
+        onlyInsideParty = false,
+        onlyWhenTank   = false,
     },
 }
 
@@ -32,7 +34,9 @@ Mana.settings = {
     { key = "color",          kind = "color",    label = "SET_COLOR", disabledIf = function(db) return db.classColor end },
     { key = "showName",       kind = "checkbox", label = "HEAL_SET_SHOWNAME" },
     { key = "showPercent",    kind = "checkbox", label = "HEAL_SET_SHOWPCT" },
-    { key = "onlyInsideRaid", kind = "checkbox", label = "HEAL_SET_RAIDONLY" },
+    { key = "onlyInsideRaid", kind = "checkbox", label = "HEAL_SET_RAIDONLY",  disabledIf = function(db) return db.onlyInsideParty end },
+    { key = "onlyInsideParty", kind = "checkbox", label = "HEAL_SET_PARTYONLY", disabledIf = function(db) return db.onlyInsideRaid end },
+    { key = "onlyWhenTank",   kind = "checkbox", label = "HEAL_SET_TANKONLY" },
 }
 
 local MANA = Enum.PowerType.Mana
@@ -141,11 +145,15 @@ local function Rebuild()
     wipe(unitRow)
     active = 0
 
-    if db.enabled and IsInGroup() then
+    local tankOk = not db.onlyWhenTank or UnitGroupRolesAssigned("player") == "TANK"
+
+    if db.enabled and tankOk and IsInGroup() then
         if IsInRaid() then
-            for i = 1, GetNumGroupMembers() do
-                local unit = "raid" .. i
-                if UnitGroupRolesAssigned(unit) == "HEALER" then Assign(unit) end
+            if not db.onlyInsideParty then
+                for i = 1, GetNumGroupMembers() do
+                    local unit = "raid" .. i
+                    if UnitGroupRolesAssigned(unit) == "HEALER" then Assign(unit) end
+                end
             end
         elseif not db.onlyInsideRaid then
             for i = 1, 4 do

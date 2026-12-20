@@ -53,6 +53,8 @@ L["HEAL_SET_CLASSCOLOR"] = "Class colors"
 L["HEAL_SET_SHOWNAME"]  = "Show name"
 L["HEAL_SET_SHOWPCT"]   = "Show percent"
 L["HEAL_SET_RAIDONLY"]  = "Only in raid"
+L["HEAL_SET_PARTYONLY"] = "Only in dungeon group"
+L["HEAL_SET_TANKONLY"]  = "Only when tank"
 L["HEAL_SAMPLE_NAME"]   = "Healer %d"
 
 -- Module: quests
